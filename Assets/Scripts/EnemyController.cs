@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyController : MonoBehaviour
@@ -6,6 +7,11 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float projectileVelocity;
     void Start()
     {
+        StartCoroutine(FireAfterDelay(3f));
+    }
+    IEnumerator FireAfterDelay(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
         Fire(90f);
     }
     void Fire(float angle)
