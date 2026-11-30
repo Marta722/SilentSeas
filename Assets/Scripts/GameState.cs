@@ -1,5 +1,5 @@
 using TMPro;
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
 public class GameState : MonoBehaviour
@@ -21,5 +21,16 @@ public class GameState : MonoBehaviour
         TMP_Text TextObject = FindAnyObjectByType<TMP_Text>();
         TextObject.text = message;
         TextObject.enabled = true;
+        StartCoroutine(QuitAfterDelay(3f));
+    }
+
+    IEnumerator QuitAfterDelay(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }
